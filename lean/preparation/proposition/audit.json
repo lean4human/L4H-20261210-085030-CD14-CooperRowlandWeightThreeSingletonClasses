@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The identity automorphism includes the representative in its orbit. Symmetry and transitivity follow from inverses and composition of the same equivalences.",
+      "clause": "ambient-group-and-automorphism-orbit",
+      "conclusion": "crAutomorphismOrbit contains exactly the images of its representative under the full automorphism group. The counted element is the resulting set W.",
+      "definitions": "CRGenerator is Fin 2 and CRFreeGroup is FreeGroup CRGenerator. The two canonical basis elements model a and b.",
+      "dependencies": "The set construction uses the Mathlib FreeGroup and multiplicative equivalences. The paper supplies the definition of automorphic conjugacy.",
+      "hypotheses": "An orbit is formed for a word value in this fixed free group. No restriction on the signs or on the acting automorphism is imposed.",
+      "nonvacuity": "The canonical generators and identity are elements of this free group. Orbit membership is witnessed by the identity automorphism for any chosen representative.",
+      "quantifiers": "The automorphism is existentially quantified over every multiplicative self-equivalence of the same rank-two free group.",
+      "scope_and_credit": "Cooper and Rowland define W in §1. The inner and signed-permutation action applies later to vertices within W.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An inverse pair straddling the endpoints can be removed after cyclic rotation, which gives a conjugate in the same orbit. A minimizing word is therefore cyclically reduced.",
+      "clause": "minimal-representatives-and-length",
+      "conclusion": "Minimal list length among all spellings equals the minimum of reduced lengths in W. A reducible list would contradict the inequality by admitting a shorter spelling.",
+      "definitions": "A signed letter maps to one basis element or its inverse. crWordValue multiplies the letters in list order, including the identity for the empty list.",
+      "dependencies": "This comparison uses the reduced-word description of a free group and the inclusion of inner automorphisms in its full automorphism group.",
+      "hypotheses": "The surrounding set definition fixes W as the full orbit of the selected word and fixes the selected list length to n.",
+      "nonvacuity": "Each group element has a reduced spelling, and a full orbit contains its representative. The lengths of spellings form a nonempty subset of the natural numbers.",
+      "quantifiers": "The condition ranges over every signed-letter list whose evaluated value lies in W, including all spellings of the selected word value.",
+      "scope_and_credit": "The minimization implements the paper’s §1 definition. The universal inequality supplies minimality for the entire orbit at each fixed length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For word length zero or one, the length-two pattern is longer than the word and crPairCount gives zero. At length two both starting positions are counted.",
+      "clause": "cyclic-subword-count",
+      "conclusion": "The filtered list gives the number of cyclic starts matching xy or its inverse. For the four required patterns the two matches are disjoint.",
+      "definitions": "Zipping the list with its one-step left rotation includes the closing pair. The inverse of xy is the reversed pair with both signs flipped.",
+      "dependencies": "The proof obligation uses the section’s contiguous cyclic counting convention and the definition of crInverseLetter on signed letters.",
+      "hypotheses": "The source’s general definition is applied to the four length-two patterns used by crRootWord on cyclically reduced words.",
+      "nonvacuity": "The cyclic word aabb has closing pair ba as well as internal pairs aa, ab and bb. The construction thus accounts for the wrap-around convention.",
+      "quantifiers": "crCyclicPairs visits each cyclic starting position once. crPairCount filters those positions for precisely the two ordered patterns it receives.",
+      "scope_and_credit": "The four length-two counts are sufficient for Cooper and Rowland’s root test. General subword counts of other lengths are outside this use.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The closing pair is included in the reduction test. At lengths in scope a witness for the root predicate cannot be a short spelling because the orbit minimum is at least seven.",
+      "clause": "root-and-non-root-class",
+      "conclusion": "Int.natAbs of the signed difference is the absolute value in the root equation. Both pure counts must equal it, and the class must contain no root word.",
+      "definitions": "The cyclic adjacent-inverse check expresses cyclic reduction. The mixed counts use ab and ab with b inverted, and the pure counts use aa and bb.",
+      "dependencies": "crRootWord uses crCyclicPairs, crInverseLetter and crPairCount. The integer subtraction retains either sign of the mixed-count difference before taking the absolute value.",
+      "hypotheses": "The root equation applies only after cyclic reduction. Membership in W is checked in the surrounding universal exclusion by evaluating the list in the free group.",
+      "nonvacuity": "The test is substantive on cyclically reduced words. The paper lists aabb as a root word, and its pure pair counts are both one.",
+      "quantifiers": "For each spelling the root predicate is tested on that list. Target.lean line 63 rejects the entire orbit if any spelling in W satisfies it.",
+      "scope_and_credit": "The root criterion belongs to Cooper and Rowland’s p. 4 definition, and non-root class is the complement of containing a root word as on p. 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 7 the unsigned counts are three and four in either order. At larger n the two counts are three and n minus three.",
+      "clause": "weight-three",
+      "conclusion": "Target.lean line 61 requires crWeight word = 3, which implements weight three for W using the paper’s invariance on minimal words.",
+      "definitions": "crWeight counts each generator index in the signed-letter list, ignoring its sign, then takes the minimum of the two counts.",
+      "dependencies": "The cited paragraph proves invariance using level moves, conjugation and signed permutations. The Lean predicate needs only the two finite list counts.",
+      "hypotheses": "The representative is an orbit minimum. Invariance is asserted for orbit-minimal words of the common minimal length.",
+      "nonvacuity": "The source’s Appendix A gives examples at n = 7 with three letters of the minority generator and four of the majority generator.",
+      "quantifiers": "The count set requires a minimal representative of weight three. Invariance in the source transfers this weight to every other minimal representative.",
+      "scope_and_credit": "The paper’s weight counts unsigned generator occurrences. The proposed target uses the exact weight-three stratum in the p. 21 conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity signed permutation and conjugation by the identity witness reflexivity. A one-vertex graph may have loops under the source definition.",
+      "clause": "singleton-vertex-set",
+      "conclusion": "The existing minimal representative and universal same-vertex relation together say that the vertex set of Γ(W) has exactly one element.",
+      "definitions": "crSameVertex applies a signed permutation and then conjugation by an element of the free group. Normality of inner automorphisms makes this precisely the action of J.",
+      "dependencies": "Signed permutations form a subgroup, each determined by its action on the basis. Inner automorphisms form a normal subgroup, which permits the stated order of composition.",
+      "hypotheses": "The selected word minimizes length and has length n. Every orbit spelling examined at length n is likewise a reduced, cyclically reduced minimum.",
+      "nonvacuity": "The selected word belongs to W through the identity automorphism, giving an actual vertex even before applying the universal same-vertex test.",
+      "quantifiers": "There is a selected minimal word, and lines 64–65 test every spelling in W of length n for the same-vertex relation to it.",
+      "scope_and_credit": "Section 2 defines graph size using its vertices. The conjecture imposes one vertex, with graph edges outside the stated counting condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every counted orbit comes from a word of exactly n letters in a four-letter alphabet. Hence for each fixed n the class set is finite.",
+      "clause": "counted-class-conditions",
+      "conclusion": "All paper filters occur conjunctively in crWeightThreeSingletonClasses. Equal orbit sets represent a single counted class even when several words witness them.",
+      "definitions": "A counted object is a full automorphism orbit. Minimal length, weight, root exclusion and the unique vertex are properties used to select the orbits.",
+      "dependencies": "Equivalence of representative and class weight uses paper p. 20. The root and vertex conditions use pp. 4–5 and the same length minimum.",
+      "hypotheses": "The witness has length n and weight three, is orbit-minimal, satisfies the whole-orbit root exclusion and shares a vertex with every length-n orbit spelling.",
+      "nonvacuity": "Witnesses exist at the lower endpoint as recorded in Appendix A, including class 7.3. A selected witness is itself a member of its orbit.",
+      "quantifiers": "The subtype ranges over sets W of free-group elements and requires an existential word witness with all listed conditions for that W.",
+      "scope_and_credit": "This selection is the class of objects counted in the weight-three conjecture. Other weight strata and numbered path types have separate questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 7 the required cardinality is ten. On all allowed n natural-number subtraction has the ordinary nonnegative integer value.",
+      "clause": "length-threshold-and-exact-enumeration",
+      "conclusion": "The formal goal is a positive-direction exact equality to 3n minus 11, reported for each length in the range, including the endpoint.",
+      "definitions": "Nat.card on the subtype is the cardinality of the orbit set at n. On the right, multiplication precedes subtraction in 3 * n - 11.",
+      "dependencies": "Finiteness also follows from the finite set of length-n signed words mapping onto the counted orbit set. The definition imports Mathlib for Nat.card.",
+      "hypotheses": "The lower bound is inclusive and applies before requiring the equality. In this range 3 times n is greater than 11.",
+      "nonvacuity": "The domain contains n = 7, and Appendix A supplies classes of the specified kind at that length. The asserted cardinality is strictly positive across the entire domain.",
+      "quantifiers": "The target universally quantifies over n in ℕ and uses 7 ≤ n as the antecedent. This covers exactly the source’s integer lengths in scope.",
+      "scope_and_credit": "Cooper and Rowland posed this exact formula in §5. The TrureTuring dossier gives a written argument, while its Lean evidence covers signed integer data.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d52dd00d0a7335cf842229dad2f469b4d355e429355d531d6bad337943b9560b",
+  "repository": "lean4human/L4H-20261210-085030-CD14-CooperRowlandWeightThreeSingletonClasses",
+  "reviewer_operation": "site-review-D9a_t1-A-7BsrKDv8LN6pcfOLpI7l5aGImvXrSMVQiM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README statement and definitions cover the entire p. 21 conjecture. The clauses trace the full orbit, minimal length, cyclic subword counts, root exclusion, unsigned weight, the singleton vertex condition and the universal exact count to §§1, 2 and 5 and to the exact Target.lean declarations. The length-seven endpoint and scope of the written and formal proof evidence were checked independently.",
+  "source_digest": "82889a8f8a9de7d8d9fb50d07e72f2d51c498ba2203a4872fddfcf3fa72cc4ac",
+  "target_id": "proposition"
+}
