@@ -24,6 +24,30 @@
           "value": "这个猜想对每个长度给出精确计数，所计的自同构轨道中，权重为 3 的极小代表在内自同构和带符号置换作用下形成一个类。"
         }
       },
+      "review": {
+        "boundary_cases": "The bound includes n = 7, requiring a count of ten. Cyclic counting includes the closing pair, and the paper’s zero-count convention applies when the subword is longer than the word.",
+        "correspondence": {
+          "conclusion": "The cardinality of all and only those classes is exactly 3n minus 11 at each allowed length.",
+          "correspondence": "The counted subtype consists of full automorphism orbits witnessed by signed lists. Taking a least-length list models minimum reduced length, and its length-n alternatives determine the vertex set.",
+          "definitions": "Sections 1 and 2 give the free-group automorphism orbits, minimality, cyclic counts, the root criterion and the J-orbit vertex set. Section 5 supplies weight.",
+          "hypotheses": "Use the rank-two free group, integer lengths at least seven, minimal length exactly n, weight three, root exclusion throughout the orbit and one J-vertex.",
+          "reviewer": "site-review-D9a_t1-A-7BsrKDv8LN6pcfOLpI7l5aGImvXrSMVQiM",
+          "scope": "The target fixes the positive equality for the weight-three singleton conjecture at every length in the source. The adjacent conjectures at weights two, four and five have separate source coordinates.",
+          "source_statement": "arXiv:1307.8216v2, §5, printed and PDF p. 21, the conjecture beginning “For n ≥ 7”. The source asserts exactly 3n minus 11 classes."
+        },
+        "dependencies": "The target uses Mathlib FreeGroup and Nat.card. The mathematical correspondence uses reduced spellings, the paper’s invariance of weight on minima and the normality of inner automorphisms.",
+        "domains": "The basis is Fin 2, the alphabet is Fin 2 times Bool, full group automorphisms are multiplicative self-equivalences and admissible lengths are the natural numbers at least seven.",
+        "evidence": {
+          "audit_sha256": "9d80c3d6935953019dbd5998450d7c85c9b127d1b50db94686a233e3d8a38483",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d52dd00d0a7335cf842229dad2f469b4d355e429355d531d6bad337943b9560b"
+        },
+        "nonvacuity": "The length domain includes seven. Appendix A on p. 23 provides explicit classes in scope, and each candidate is represented by a word over a finite four-letter alphabet at the prescribed length.",
+        "preparer": "site-publication-f1483905c4c3bc32b439019298744cdc9b825fa1",
+        "reviewer": "site-review-D9a_t1-A-7BsrKDv8LN6pcfOLpI7l5aGImvXrSMVQiM",
+        "source_sha256": "82889a8f8a9de7d8d9fb50d07e72f2d51c498ba2203a4872fddfcf3fa72cc4ac",
+        "target_digest": "78dde134523941eb20eb75518f7d4377584671192a6c753ad1811687049ff617"
+      },
       "source": {
         "authors": [
           "Bobbe Cooper",
@@ -35,7 +59,7 @@
         "revision": "f1483905c4c3bc32b439019298744cdc9b825fa1",
         "sha256": "82889a8f8a9de7d8d9fb50d07e72f2d51c498ba2203a4872fddfcf3fa72cc4ac"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "78dde134523941eb20eb75518f7d4377584671192a6c753ad1811687049ff617"
     }
   }
