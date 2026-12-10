@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-085030-CD14-CooperRowlandWeightThreeSingletonClasses",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $F_2=\\langle a,b\\rangle$ be the free group on two generators. Prove that for every integer $n\\ge 7$, there are exactly $3n-11$ non-root automorphic conjugacy classes of $F_2$ whose minimal words have length $n$ and weight $3$ and whose graph $\\Gamma(W)$ has exactly one vertex.",
+          "title": "Cooper–Rowland’s conjecture on weight-three singleton classes in the rank-two free group",
+          "value": "The conjecture gives an exact count at each length for the automorphism orbits whose minimal representatives of weight three form a single class under inner automorphisms and signed permutations."
+        },
+        "zh": {
+          "statement": "设 $F_2=\\langle a,b\\rangle$ 是二生成元自由群。证明对每个整数 $n\\ge 7$，恰有 $3n-11$ 个非根自同构共轭类 $W$，其极小词的长度为 $n$、权重为 $3$，且其图 $\\Gamma(W)$ 恰有一个顶点。",
+          "title": "Cooper–Rowland 关于二生成元自由群中权重为 3 的单顶点类的猜想",
+          "value": "这个猜想对每个长度给出精确计数，所计的自同构轨道中，权重为 3 的极小代表在内自同构和带符号置换作用下形成一个类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bobbe Cooper",
+          "Eric Rowland"
+        ],
+        "locator": "§5, “Enumeration,” printed p. 21 (PDF p. 21), the conjecture beginning “For n ≥ 7” on non-root classes of size 1 and weight 3.",
+        "path": "README.md",
+        "prior_credit": "Cooper and Rowland posed the conjecture in §5. The cited TrureTuring dossier records an all-length written proof and partial Lean checks for signed integer gaps. A Lean theorem counting the full automorphism orbits is still missing from the recorded formalization.",
+        "revision": "f1483905c4c3bc32b439019298744cdc9b825fa1",
+        "sha256": "82889a8f8a9de7d8d9fb50d07e72f2d51c498ba2203a4872fddfcf3fa72cc4ac"
+      },
+      "state": "preparing",
+      "target_digest": "78dde134523941eb20eb75518f7d4377584671192a6c753ad1811687049ff617"
+    }
+  }
 }
